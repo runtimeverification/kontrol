@@ -326,10 +326,15 @@ function isContext(ForgeContext context) external view returns (bool result);
 A Kontrol proof plays the role of `forge test`, so the `<output>` cell is set to `true` for `ForgeContext.TestGroup` (`0`) and `ForgeContext.Test` (`1`), and to `false` for every other context (`Coverage`, `Snapshot`, the script contexts and `Unknown`), padded to 32 bytes wide.
 This matches Foundry, where `TestGroup` is true under `forge test`, `forge coverage` and `forge snapshot`, so code guarded by `vm.isContext(VmSafe.ForgeContext.TestGroup)` runs under Kontrol as it does under `forge test`.
 
+Solidity cannot pass an out-of-range `ForgeContext` (the enum conversion panics first), but a raw low-level call can.
+Foundry does not validate the enum when it decodes the argument, so such a call does not revert.
+It reads only the low byte of the argument word (`maxUInt8 &Int #asWord(ARGS)`): a low byte past `Unknown` (`8`) returns `false`, while a word such as `256` or `257` counts as `TestGroup` or `Test` and returns `true`.
+The rule does the same, so raw calls get the same answer as under `forge test`.
+
 ```k
     rule [cheatcode.call.isContext]:
          <k> #cheatcode_call SELECTOR ARGS => .K ... </k>
-         <output> _ => #bufStrict(32, bool2Word(#asWord(ARGS) ==Int 0 orBool #asWord(ARGS) ==Int 1)) </output>
+         <output> _ => #bufStrict(32, bool2Word(maxUInt8 &Int #asWord(ARGS) <=Int 1)) </output>
       requires SELECTOR ==Int selector ( "isContext(uint8)" )
       [preserves-definedness]
 ```

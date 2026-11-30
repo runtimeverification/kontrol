@@ -24,4 +24,21 @@ contract IsContextTest is Test {
         vm.assume(context <= uint8(VmSafe.ForgeContext.Unknown));
         assertEq(vm.isContext(VmSafe.ForgeContext(context)), context <= uint8(VmSafe.ForgeContext.Test));
     }
+
+    // Out-of-range values can only arrive through a raw call. Foundry does not revert on them:
+    // it reads the low byte of the argument word and returns false past `Unknown`.
+    function test_isContext_rawArgument() public view {
+        assertFalse(isContextRaw(9));
+        assertFalse(isContextRaw(255));
+        assertFalse(isContextRaw(type(uint256).max));
+        assertTrue(isContextRaw(256));
+        assertTrue(isContextRaw(257));
+    }
+
+    function isContextRaw(uint256 context) internal view returns (bool) {
+        (bool success, bytes memory result) =
+            address(vm).staticcall(abi.encodeWithSelector(VmSafe.isContext.selector, context));
+        assertTrue(success);
+        return abi.decode(result, (bool));
+    }
 }
