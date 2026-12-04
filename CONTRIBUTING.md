@@ -58,13 +58,35 @@ When submitting a PR to Kontrol, provide a description of what the PR is fixing/
 #### External contributors
 Once you have tested your changes locally, push your commits to your fork of Kontrol and [open a pull request (PR)](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests), again following the Github documentation. Because this PR is coming from an external fork, the Kontrol test suite and CI process will not run. This is expected behaviour. Additionally, please make sure that the commit history in your PR is clean by [rebasing](https://docs.github.com/en/get-started/using-git/about-git-rebase) any messy or partial commits. Finally, it is important that your commits are based on the Kontrol `master` branch.
 
+If you have not signed yet, the [CLA Assistant](https://github.com/cla-assistant/cla-assistant) bot will comment asking you to sign our [Contributor Copyright Assignment Agreement](#contributor-copyright-assignment-agreement). We cannot merge your PR until the `license/cla` check passes.
+
 Next, please request a review from a Kontrol maintainer on your PR. The last person to modify the files you are changing is a good start, or if you're not sure, tag [@palinatolmach](https://github.com/palinatolmach) as a fallback.
 
 Once your code has been reviewed by a Kontrol maintainer, we will open a new PR that includes your commits with proper attribution. Doing so allows us to run our internal CI processes once we are happy with your code. If the tests pass, we will merge the PR and close your original PR. If changes need to be made subsequently to get tests to pass, they will need to be pushed to your original fork branch.
 
 ### Licensing
 
-Kontrol is licensed under the [BSD 3-Clause License](https://github.com/runtimeverification/kontrol/blob/master/LICENSE). If you make changes to Kontrol via a pull request, your changes will automatically be licensed under the same license following [Github's terms of service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#6-contributions-under-repository-license).
+Kontrol is licensed under the [BSD 3-Clause License](https://github.com/runtimeverification/kontrol/blob/master/LICENSE).
+
+#### Contributor Copyright Assignment Agreement
+
+If you are contributing from outside Runtime Verification, you must sign the Runtime Verification [Contributor Copyright Assignment Agreement](https://cla-assistant.io/runtimeverification/kontrol) before we can accept your contribution.
+Under this agreement you assign ownership of your contributions to Runtime Verification; please read the agreement itself for the exact terms.
+You only need to sign once; you will be asked to sign again only if the agreement is updated.
+
+Signing is handled through GitHub by [CLA Assistant](https://cla-assistant.io/). The bot refers to the agreement as a "Contributor License Agreement" or "CLA"; this is the same document.
+
+1. Open your PR as usual.
+2. The CLA Assistant bot comments on the PR with a link to the agreement.
+3. Read the agreement, sign in with your GitHub account, fill in your full name and email, and accept it.
+4. The `license/cla` check on your PR turns green. If it stays pending, use the **recheck** link at the bottom of the bot's comment.
+
+The check covers **every commit author** in the PR, so each person who authored a commit must sign.
+CLA Assistant matches commits to GitHub accounts by email address, so make sure the email in your git config (`git config user.email`) is [added to your GitHub account](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/adding-an-email-address-to-your-github-account).
+Otherwise the check reports an unknown user and cannot pass.
+
+If you are contributing on behalf of your employer, make sure your employer has authorized the contribution and its assignment to Runtime Verification before you sign (see Section 3 of the agreement).
+If your contribution includes third-party material, identify its source and license in the PR description (see Section 4 of the agreement).
 
 ### Contribution guidance
 
